@@ -1,0 +1,12 @@
+# Default initial positions for panther_description's ros2_control fake system
+# 使用 "down" 姿态作为初始位置，避免碰撞
+
+initial_positions:
+  joint1: 0.0
+  joint2: 1.57
+  joint3: 0.2787
+  joint4: -1.2449
+  joint5: 0.0
+  joint6: 0.0
+  gripper_1_joint: 0.0
+

@@ -1,0 +1,39 @@
+# Mock 硬件系统的控制器配置
+# 不使用仿真时间
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: false  # Mock 系统不使用仿真时间
+
+    panther_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: position_controllers/GripperActionController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+panther_arm_controller:
+  ros__parameters:
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: true
+    allow_integration_in_goal_trajectories: true
+    allow_nonzero_velocity_at_trajectory_end: false
+
+gripper_controller:
+  ros__parameters:
+    joint: gripper_1_joint
+    action_monitor_rate: 20.0
+

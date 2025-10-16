@@ -1,0 +1,68 @@
+arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.005 #在搜索逆运动学解时，关节空间的采样步长，搜索分辨率（单位：弧度）
+  kinematics_solver_timeout: 0.1 #限制单次逆运动学求解的最长时间（秒）- 增加到100ms
+  kinematics_solver_attempts: 3  #逆运动学求解尝试次数
+  kinematics_base_frame: base_link  #运动学链的基座坐标系
+  kinematics_tip_frame: gripper_centor_link  #运动学链的末端坐标系（工具中心点）
+  goal_joint_tolerance: 0.001    #到达目标位置时，每个关节角度允许的误差范围（单位：弧度）
+  goal_position_tolerance: 0.001  #末端执行器笛卡尔位置的允许误差（单位：米）
+  goal_orientation_tolerance: 0.01 
+  #末端执行器的滚转(roll)、俯仰(pitch)、偏航(yaw)角度与目标的偏差必须小于这个值 （单位：弧度）
+
+#   kinematics.yaml 参数详解
+# 1. arm:
+# 这是规划组的名称，对应 SRDF 文件中定义的 <group name="arm">。这些运动学参数只应用于 "arm" 这个规划组。
+# 2. kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+# 含义: 运动学求解器插件
+# 作用: 指定用哪个算法来计算逆运动学（IK）和正运动学（FK）
+# KDL = Kinematics and Dynamics Library（运动学和动力学库）
+# 负责将笛卡尔空间的末端位置姿态转换为关节角度（逆运动学）
+# 也可以计算给定关节角度时末端执行器的位置姿态（正运动学）
+# 其他选项:
+# kdl_kinematics_plugin/KDLKinematicsPlugin - 基于雅可比的数值解法
+# trac_ik_kinematics_plugin/TRAC_IKKinematicsPlugin - 更快更准确的替代方案
+# ikfast_kinematics_plugin/IKFastKinematicsPlugin - 解析解（需要单独生成）
+# 3. kinematics_solver_search_resolution: 0.005
+# 含义: 搜索分辨率（单位：弧度）
+# 作用: 在搜索逆运动学解时，关节空间的采样步长
+# 值越小 → 搜索越精细，但计算时间越长
+# 值越大 → 搜索越快，但可能错过某些解
+# 0.005 弧度 ≈ 0.286° - 这是一个较精细的设置
+# 实际影响: 当有多个可能的IK解时，这个参数决定了搜索的密度
+# 4. kinematics_solver_timeout: 0.005
+# 含义: 求解器超时时间（单位：秒）
+# 作用: 限制单次逆运动学求解的最长时间
+# ⚠️ 0.005秒 = 5毫秒 - 这是一个非常短的超时
+# 如果在这个时间内找不到解，求解器会放弃并返回失败
+# 对于6自由度机械臂，这个值可能太短了
+# 建议值:
+# 简单场景：0.05 - 0.1秒
+# 复杂场景：0.1 - 0.5秒
+# 你的设置可能导致规划失败率较高
+# 5. goal_joint_tolerance: 0.0001
+# 含义: 目标关节容差（单位：弧度）
+# 作用: 到达目标位置时，每个关节角度允许的误差范围
+# 0.0001 弧度 ≈ 0.0057° - 非常精确的要求
+# 机械臂到达目标时，每个关节的实际角度与目标角度的差值必须小于这个值
+# 影响:
+# 值越小 → 精度要求越高，但可能难以达到
+# 值越大 → 更容易达到目标，但精度降低
+# 6. goal_position_tolerance: 0.0001
+# 含义: 目标位置容差（单位：米）
+# 作用: 末端执行器笛卡尔位置的允许误差
+# 0.0001米 = 0.1毫米 - 极高的位置精度要求
+# 末端执行器的 X, Y, Z 坐标与目标的偏差必须小于 0.1mm
+# 典型值:
+# 高精度任务：0.0001 - 0.001米（0.1 - 1mm）
+# 一般任务：0.001 - 0.01米（1 - 10mm）
+# 粗略任务：0.01 - 0.05米（1 - 5cm）
+# 7. goal_orientation_tolerance: 0.001
+# 含义: 目标姿态容差（单位：弧度）
+# 作用: 末端执行器姿态角度的允许误差
+# 0.001 弧度 ≈ 0.057° - 非常高的姿态精度
+# 末端执行器的滚转(roll)、俯仰(pitch)、偏航(yaw)角度与目标的偏差必须小于这个值
+# 典型值:
+# 高精度：0.001 - 0.01 弧度
+# 一般：0.01 - 0.1 弧度
+# 粗略：0.1 - 0.5 弧度
