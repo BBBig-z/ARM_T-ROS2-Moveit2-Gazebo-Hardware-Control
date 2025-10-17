@@ -82,8 +82,8 @@ echo "================================"
 echo "启动选项"
 echo "================================"
 echo "1. URDF 模型可视化 (RViz + Joint State Publisher GUI)"
-echo "2. MoveIt Mock 系统 (推荐，无需 Gazebo) ⭐⭐⭐ 推荐"
-echo "3. Gazebo + MoveIt (可视化规划，待修复)"
+echo "2. MoveIt Mock 系统"
+echo "3. Gazebo + MoveIt"
 echo "4. DM 控制器测试 (Panther Controller)"
 echo ""
 
@@ -92,7 +92,7 @@ read -p "请选择 [1/2/3/4]: " choice
 case $choice in
     1)
         echo ""
-        echo "启动 URDF 模型可视化 (GPU 加速)..."
+        echo "启动 URDF 模型可视化..."
         echo "可以通过 GUI 手动调节关节角度"
         ros2 launch panther_description display.launch.py use_gui:=true
         ;;
